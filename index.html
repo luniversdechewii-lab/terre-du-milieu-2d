@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c0a09" />
+  <title>Terre du Milieu — Plateau & Cartes 2D (1–4 Joueurs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0908;
+      --panel: #171311;
+      --panel-2: #221c18;
+      --gold: #eab308;
+      --gold-soft: #fde047;
+      --bronze: #92400e;
+      --parchment: #f4e8cf;
+      --parchment-dark: #dfd0b0;
+      --ink: #1c1917;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #23160f 0%, var(--bg-dark) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .font-title {
+      font-family: 'Cinzel', serif;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 14, 12, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #991b1b);
+      border: 1.5px solid var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--panel-2);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      border-color: var(--gold);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #d97706, #92400e);
+      color: #fffbeb;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+    }
+
+    .btn-dark {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      border-color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 12px 0 16px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #b45309, #78350f);
+      color: #fffbeb;
+      border-color: var(--gold-soft);
+    }
+
+    .panel {
+      background: linear-gradient(170deg, rgba(28, 23, 20, 0.96), rgba(16, 13, 11, 0.98));
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-board {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .board-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .stage-tile {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .stage-tile:hover {
+      border-color: rgba(234, 179, 8, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .stage-tile.current {
+      border-color: var(--gold-soft);
+      background: linear-gradient(160deg, rgba(146, 64, 14, 0.35), rgba(34, 28, 24, 0.95));
+      box-shadow: 0 0 16px rgba(234, 179, 8, 0.22);
+    }
+
+    .stage-tile.visited {
+      border-color: rgba(22, 163, 74, 0.45);
+    }
+
+    .stage-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stage-name {
+      font-weight: 700;
+      font-size: 13px;
+      margin: 2px 0 4px;
+      color: var(--text);
+    }
+
+    .stage-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pawns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .pawn-chip {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .dice-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel-2);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dice-face {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2px solid var(--bronze);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .log-box {
+      max-height: 190px;
+      overflow-y: auto;
+      background: #100d0b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-entry {
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e7e5e4;
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: linear-gradient(155deg, var(--parchment), var(--parchment-dark));
+      color: var(--ink);
+      border: 2px solid var(--bronze);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .mini-card-art {
+      font-size: 30px;
+      text-align: center;
+      background: rgba(146, 64, 14, 0.12);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .mini-card-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .mini-card-sub {
+      font-size: 11px;
+      color: #57534e;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .card-2d {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(160deg, #faf2e1, #e4d1ae);
+      color: var(--ink);
+      border: 3px solid #78350f;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 0 2px rgba(217, 119, 6, 0.45);
+      position: relative;
+      animation: popIn 0.18s ease-out;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card-2d-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid rgba(120, 53, 15, 0.3);
+      padding-bottom: 8px;
+    }
+
+    .card-2d-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(120, 53, 15, 0.14);
+      color: #78350f;
+    }
+
+    .card-2d-art {
+      margin: 14px 0;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 56px;
+      border: 1.5px solid rgba(120, 53, 15, 0.35);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.25), rgba(120, 53, 15, 0.12));
+    }
+
+    .card-2d-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(120, 53, 15, 0.25);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 10px;
+      color: #57534e;
+      text-transform: uppercase;
+    }
+
+    .stat-box strong {
+      font-size: 14px;
+      color: #1c1917;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #1c1917;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">💍</div>
+        <div>
+          <h1 class="font-title">TERRE DU MILIEU</h1>
+          <p id="header-room-info">Salon : SOLO-01 • 1 Joueur</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="pill" onclick="openProfileModal()">
+          <span id="profile-avatar">🧙‍♂️</span>
+          <span id="profile-name">Voyageur</span>
+          <span class="muted">(Profil)</span>
+        </button>
+        <button class="btn btn-gold" onclick="startNewGame()">🔄 Nouvelle partie</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="tabs" aria-label="Sections du jeu">
+      <button class="tab-btn active" data-tab="board" onclick="switchTab('board')">🗺️ Plateau</button>
+      <button class="tab-btn" data-tab="rooms" onclick="switchTab('rooms')">🚪 Salons (1–4 J)</button>
+      <button class="tab-btn" data-tab="fellowship" onclick="switchTab('fellowship')">⚔️ Communauté</button>
+      <button class="tab-btn" data-tab="allies" onclick="switchTab('allies')">🛡️ Alliés</button>
+      <button class="tab-btn" data-tab="villains" onclick="switchTab('villains')">👁️ Méchants</button>
+      <button class="tab-btn" data-tab="items" onclick="switchTab('items')">✨ Objets</button>
+      <button class="tab-btn" data-tab="tokens" onclick="switchTab('tokens')">🪙 Jetons</button>
+    </nav>
+
+    <section id="tab-board" class="grid-board">
+      <div class="panel">
+        <h2 class="panel-title font-title">
+          <span>Plateau de la Terre du Milieu</span>
+          <span class="muted" id="board-progress-label">Étape max : 1 / 10</span>
+        </h2>
+        <div class="board-map" id="board-map"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="panel">
+          <h2 class="panel-title font-title">Tour de jeu</h2>
+
+          <div class="dice-box">
+            <div>
+              <div class="muted">Joueur actif</div>
+              <div id="active-player-label" style="font-weight:700; font-size:15px; color:var(--gold-soft);">🧙‍♂️ Voyageur</div>
+              <div class="muted" id="active-player-status">Prêt à lancer le dé</div>
+            </div>
+            <div class="dice-face" id="dice-face">🎲</div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold" style="flex:1;" id="btn-roll-dice" onclick="rollAndMove()">
+              🎲 Lancer le dé & avancer
+            </button>
+            <button class="btn btn-dark" onclick="switchTab('rooms')">
+              🚪 Salons
+            </button>
+          </div>
+
+          <div id="victory-banner" style="display:none; margin-top:12px; padding:10px; border-radius:10px; background:rgba(22,163,74,0.18); border:1px solid #22c55e; font-size:13px;">
+            <strong>🏆 Quête accomplie !</strong> L'Anneau a atteint la Montagne du Destin. Vous pouvez relancer une nouvelle partie à tout moment.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title font-title">Joueurs dans la partie</h2>
+          <div class="player-list" id="board-players-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title font-title">Journal de la quête</h2>
+          <div class="log-box" id="game-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-rooms" style="display:none;" class="grid-2">
+      <div class="panel">
+        <h2 class="panel-title font-title">Créer ou rejoindre un salon (1–4 joueurs)</h2>
+        <p class="muted" style="margin-top:0;">
+          Inscription neutre : choisissez votre pseudo et créez ou rejoignez un code de salon pour jouer seul ou jusqu'à 4.
+        </p>
+
+        <label for="room-player-name">Votre pseudo</label>
+        <input id="room-player-name" type="text" maxlength="24" placeholder="Ex. Sam, Arwen, Elrond..." />
+
+        <label for="room-player-role">Votre icône</label>
+        <select id="room-player-role">
+          <option value="🧙‍♂️">🧙‍♂️ Magicien / Rôdeur</option>
+          <option value="🧝‍♀️">🧝‍♀️ Elfe</option>
+          <option value="🪓">🪓 Nain</option>
+          <option value="🍃">🍃 Hobbit</option>
+        </select>
+
+        <label for="room-code-input">Code de salon</label>
+        <input id="room-code-input" type="text" maxlength="20" placeholder="Ex. COMTE-12" style="text-transform:uppercase;" />
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" style="flex:1;" onclick="createOrJoinRoom(true)">
+            ✨ Créer un salon
+          </button>
+          <button class="btn btn-dark" style="flex:1;" onclick="createOrJoinRoom(false)">
+            🔗 Rejoindre le salon
+          </button>
+        </div>
+
+        <div id="room-share-box" style="margin-top:12px; padding:10px; border-radius:10px; background:var(--panel-2); border:1px solid rgba(234,179,8,0.25); font-size:12px;">
+          <div><strong>Salon actuel :</strong> <span id="current-room-code">SOLO-01</span></div>
+          <div class="muted" style="margin-top:4px;">Partagez ce code à vos amis (jusqu'à 4 joueurs au total) pour qu'ils rejoignent le même salon.</div>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-dark" onclick="copyRoomCode()">📋 Copier le code</button>
+            <button class="btn btn-dark" onclick="addLocalCompanion()">➕ Ajouter un joueur (max 4)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title font-title">
+          <span>Participants du salon</span>
+          <span class="muted" id="room-count-badge">1 / 4</span>
+        </h2>
+        <div class="player-list" id="room-players-list"></div>
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" style="flex:1;" onclick="startNewGame(); switchTab('board');">
+            ▶️ Lancer / Redémarrer la partie
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fellowship" style="display:none;" class="panel">
+      <h2 class="panel-title font-title">
+        <span>La Communauté de l'Anneau</span>
+        <span class="muted">Cliquez sur un personnage pour afficher sa carte 2D</span>
+      </h2>
+      <div class="collection-grid" id="grid-fellowship"></div>
+    </section>
+
+    <section id="tab-allies" style="display:none;" class="panel">
+      <h2 class="panel-title font-title">
+        <span>Personnages Alliés</span>
+        <span class="muted">Cliquez sur un allié pour afficher sa carte 2D</span>
+      </h2>
+      <div class="collection-grid" id="grid-allies"></div>
+    </section>
+
+    <section id="tab-villains" style="display:none;" class="panel">
+      <h2 class="panel-title font-title">
+        <span>Personnages Méchants</span>
+        <span class="muted">Cliquez sur un adversaire pour afficher sa carte 2D</span>
+      </h2>
+      <div class="collection-grid" id="grid-villains"></div>
+    </section>
+
+    <section id="tab-items" style="display:none;" class="panel">
+      <h2 class="panel-title font-title">
+        <span>Objets de la Terre du Milieu</span>
+        <span class="muted">Cliquez sur un objet pour afficher sa carte 2D</span>
+      </h2>
+      <div class="collection-grid" id="grid-items"></div>
+    </section>
+
+    <section id="tab-tokens" style="display:none;" class="panel">
+      <h2 class="panel-title font-title">
+        <span>Jetons de Quête</span>
+        <span class="muted">Cliquez sur un jeton pour afficher sa carte 2D</span>
+      </h2>
+      <div class="collection-grid" id="grid-tokens"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="card-modal" onclick="closeCardModal(event)">
+    <div class="card-2d" onclick="event.stopPropagation()">
+      <div class="card-2d-header">
+        <span class="card-2d-tag" id="c2d-category">CATÉGORIE</span>
+        <button class="btn btn-dark" style="padding:4px 10px; font-size:12px;" onclick="hideCardModal()">✕ Fermer</button>
+      </div>
+      <div class="card-2d-art" id="c2d-art">💍</div>
+      <h2 class="font-title" id="c2d-title" style="margin:0; font-size:20px;">Titre</h2>
+      <div id="c2d-subtitle" style="font-size:12px; color:#78350f; font-weight:600; margin-top:2px;">Sous-titre</div>
+      <div class="card-2d-stats" id="c2d-stats"></div>
+      <p id="c2d-desc" style="margin:0; font-size:13px; color:#292524;"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profile-modal" onclick="closeProfileModal(event)">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <h2 class="panel-title font-title">
+        <span>Profil du joueur (neutre)</span>
+        <button class="btn btn-dark" style="padding:4px 10px; font-size:12px;" onclick="hideProfileModal()">✕</button>
+      </h2>
+      <p class="muted" style="margin-top:0;">Enregistré uniquement sur cet appareil, sans compteur public ni chiffre fictif.</p>
+
+      <label for="edit-profile-name">Pseudo</label>
+      <input id="edit-profile-name" type="text" maxlength="24" placeholder="Votre pseudo" />
+
+      <label for="edit-profile-avatar">Icône</label>
+      <select id="edit-profile-avatar">
+        <option value="🧙‍♂️">🧙‍♂️ Magicien / Rôdeur</option>
+        <option value="🧝‍♀️">🧝‍♀️ Elfe</option>
+        <option value="🪓">🪓 Nain</option>
+        <option value="🍃">🍃 Hobbit</option>
+      </select>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button class="btn btn-dark" onclick="hideProfileModal()">Annuler</button>
+        <button class="btn btn-gold" onclick="saveProfile()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STAGES = [
+      { id: 1, name: "Cul-de-Sac", region: "La Comté", bonus: 0, note: "Départ paisible de la quête." },
+      { id: 2, name: "Le Bac de Buck", region: "La Comté", bonus: 0, note: "Traversée rapide vers l'Est." },
+      { id: 3, name: "Bree & Le Poney Fringant", region: "Arnor", bonus: 1, note: "+1 avancement sur le chemin." },
+      { id: 4, name: "Mont Venteux", region: "Terres Solitaires", bonus: 0, note: "Prudence face aux ombres." },
+      { id: 5, name: "Fondcombe", region: "Eriador", bonus: 1, note: "Conseil d'Elrond : +1 d'élan." },
+      { id: 6, name: "Portes de la Moria", region: "Monts Brumeux", bonus: 0, note: "Parlez, ami, et entrez." },
+      { id: 7, name: "Pont de Khazad-dûm", region: "Moria", bonus: 1, note: "Passage périlleux au-dessus du gouffre." },
+      { id: 8, name: "Lothlórien", region: "Bois Dorés", bonus: 1, note: "Lumière des étoiles et repos." },
+      { id: 9, name: "Les Portes de l'Argonath", region: "Anduin", bonus: 1, note: "Les anciens rois veillent sur la route." },
+      { id: 10, name: "Montagne du Destin", region: "Mordor", bonus: 0, note: "Étape finale : détruire l'Anneau !" }
+    ];
+
+    const CARDS_DATA = {
+      fellowship: [
+        {
+          id: "frodon",
+          category: "Communauté de l'Anneau",
+          art: "💍",
+          title: "Frodon Sacquet",
+          subtitle: "Porteur de l'Anneau",
+          stats: { Rôle: "Porteur", Courage: "Élevé", Région: "Comté", Capacité: "Persévérance" },
+          desc: "Hobbit déterminé qui porte le fardeau de l'Anneau Unique à travers les dangers de la Terre du Milieu."
+        },
+        {
+          id: "aragorn",
+          category: "Communauté de l'Anneau",
+          art: "🗡️",
+          title: "Aragorn",
+          subtitle: "Héritier d'Isildur",
+          stats: { Rôle: "Guide", Pistage: "Maître", Région: "Gondor", Capacité: "Éclaireur" },
+          desc: "Rôdeur du Nord et chef de guerre expérimenté, capable de guider la troupe sur les chemins les plus rudes."
+        },
+        {
+          id: "gandalf",
+          category: "Communauté de l'Anneau",
+          art: "🪄",
+          title: "Gandalf le Gris",
+          subtitle: "Magicien de l'Ouest",
+          stats: { Rôle: "Conseiller", Sagesse: "Très haute", Région: "Terre du Milieu", Capacité: "Lumière" },
+          desc: "Conseiller avisé et protecteur de la Communauté, apportant soutien et clairvoyance dans l'obscurité."
+        },
+        {
+          id: "legolas",
+          category: "Communauté de l'Anneau",
+          art: "🏹",
+          title: "Legolas",
+          subtitle: "Prince de la Forêt Noire",
+          stats: { Rôle: "Archer", Agilité: "Maximale", Région: "Forêt Noire", Capacité: "Œil de lynx" },
+          desc: "Elfe sylvain au regard perçant et aux pas légers, observant à longue distance les obstacles du chemin."
+        },
+        {
+          id: "gimli",
+          category: "Communauté de l'Anneau",
+          art: "🪓",
+          title: "Gimli",
+          subtitle: "Fils de Glóin",
+          stats: { Rôle: "Guerrier", Endurance: "Robuste", Région: "Montagnes", Capacité: "Hache" },
+          desc: "Nain loyal et tenace, réputé pour sa force brute et sa fidélité envers ses compagnons."
+        }
+      ],
+      allies: [
+        {
+          id: "elrond",
+          category: "Personnage Allié",
+          art: "🌿",
+          title: "Elrond",
+          subtitle: "Seigneur de Fondcombe",
+          stats: { Rôle: "Allié", Savoir: "Ancien", Région: "Fondcombe", Capacité: "Conseil" },
+          desc: "Gardien de Fondcombe qui réunit les peuples libres et éclaire les décisions stratégiques du voyage."
+        },
+        {
+          id: "galadriel",
+          category: "Personnage Allié",
+          art: "✨",
+          title: "Galadriel",
+          subtitle: "Dame de la Lothlórien",
+          stats: { Rôle: "Alliée", Grâce: "Élevée", Région: "Lothlórien", Capacité: "Présents" },
+          desc: "Souveraine elfique offrant refuge et présents précieux aux voyageurs en route vers le Sud."
+        },
+        {
+          id: "eomer",
+          category: "Personnage Allié",
+          art: "🐎",
+          title: "Éomer",
+          subtitle: "Maréchal du Rohan",
+          stats: { Rôle: "Allié", Vitesse: "Rapide", Région: "Rohan", Capacité: "Cavalerie" },
+          desc: "Commandant des cavaliers du Rohan, prompt à porter secours dans les vastes plaines."
+        }
+      ],
+      villains: [
+        {
+          id: "sauron",
+          category: "Personnage Méchant",
+          art: "👁️",
+          title: "Sauron",
+          subtitle: "Seigneur des Ténèbres",
+          stats: { Rôle: "Menace", Puissance: "Colossale", Région: "Mordor", Capacité: "Regard" },
+          desc: "L'Œil vigilant qui scrute les terres depuis le Mordor et rend l'approche de la Montagne du Destin périlleuse."
+        },
+        {
+          id: "nazgul",
+          category: "Personnage Méchant",
+          art: "🖤",
+          title: "Un Nazgûl",
+          subtitle: "Spectre de l'Anneau",
+          stats: { Rôle: "Poursuivant", Effroi: "Élevé", Région: "Partout", Capacité: "Traque" },
+          desc: "Serviteur spectral redoutable traquant sans relâche la trace de l'Anneau."
+        },
+        {
+          id: "saroumane",
+          category: "Personnage Méchant",
+          art: "🗼",
+          title: "Saroumane",
+          subtitle: "Magicien d'Isengard",
+          stats: { Rôle: "Adversaire", Ruse: "Élevée", Région: "Isengard", Capacité: "Stratagème" },
+          desc: "Ancien sage détourné vers la domination, cherchant à entraver la progression des voyageurs."
+        }
+      ],
+      items: [
+        {
+          id: "anneau-unique",
+          category: "Objet",
+          art: "💍",
+          title: "L'Anneau Unique",
+          subtitle: "Relique de pouvoir",
+          stats: { Type: "Relique", Poids: "Léger", Effet: "Objectif final", Rareté: "Unique" },
+          desc: "Objet central de la quête qui doit être conduit jusqu'à la Montagne du Destin."
+        },
+        {
+          id: "dard",
+          category: "Objet",
+          art: "🗡️",
+          title: "Dard",
+          subtitle: "Lame elfique",
+          stats: { Type: "Arme", Précision: "Haute", Effet: "Alerte danger", Rareté: "Rare" },
+          desc: "Courte épée légère forgée en Valinor, emblème de courage pour les voyageurs."
+        },
+        {
+          id: "phial",
+          category: "Objet",
+          art: "🫙",
+          title: "Fiole de Galadriel",
+          subtitle: "Lumière d'Eärendil",
+          stats: { Type: "Lumière", Clarté: "Intense", Effet: "Repousse l'ombre", Rareté: "Rare" },
+          desc: "Fiole contenant la lumière de l'étoile d'Eärendil pour éclairer les lieux les plus sombres."
+        }
+      ],
+      tokens: [
+        {
+          id: "jeton-route",
+          category: "Jeton",
+          art: "🧭",
+          title: "Jeton de Route",
+          subtitle: "Progression & orientation",
+          stats: { Type: "Jeton", Usage: "Déplacement", Effet: "Balise d'étape", Quantité: "Collectif" },
+          desc: "Marque l'avancée des joueurs à travers les régions et étapes de la Terre du Milieu."
+        },
+        {
+          id: "jeton-espoir",
+          category: "Jeton",
+          art: "🌟",
+          title: "Jeton d'Espoir",
+          subtitle: "Élan de la troupe",
+          stats: { Type: "Jeton", Usage: "Soutien", Effet: "Moral de la quête", Quantité: "Partagé" },
+          desc: "Symbolise la détermination et l'entraide des joueurs face aux épreuves du voyage."
+        },
+        {
+          id: "jeton-ombre",
+          category: "Jeton",
+          art: "🌑",
+          title: "Jeton d'Ombre",
+          subtitle: "Tension sur le chemin",
+          stats: { Type: "Jeton", Usage: "Avertissement", Effet: "Pression du voyage", Quantité: "Variable" },
+          desc: "Représente les obstacles et la vigilance nécessaire à mesure qu'on approche du Mordor."
+        }
+      ]
+    };
+
+    const PAWN_COLORS = ["#f59e0b", "#38bdf8", "#a855f7", "#22c55e"];
+
+    const state = {
+      profile: {
+        name: "Voyageur",
+        avatar: "🧙‍♂️"
+      },
+      roomCode: "SOLO-01",
+      players: [
+        { id: "p1", name: "Voyageur", avatar: "🧙‍♂️", stage: 1, color: PAWN_COLORS[0] }
+      ],
+      turnIndex: 0,
+      lastDice: null,
+      finished: false,
+      logs: ["Nouvelle quête prête. Cliquez sur « Lancer le dé & avancer » pour commencer."]
+    };
+
+    function loadSavedProfile() {
+      try {
+        const raw = localStorage.getItem("tdm_neutral_profile");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name) {
+            state.profile.name = String(parsed.name).slice(0, 24);
+            state.profile.avatar = parsed.avatar || "🧙‍♂️";
+            state.players[0].name = state.profile.name;
+            state.players[0].avatar = state.profile.avatar;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function saveProfile() {
+      const nameInput = document.getElementById("edit-profile-name").value.trim();
+      const avatarInput = document.getElementById("edit-profile-avatar").value;
+      const finalName = nameInput || "Voyageur";
+      state.profile = { name: finalName, avatar: avatarInput };
+      if (state.players[0]) {
+        state.players[0].name = finalName;
+        state.players[0].avatar = avatarInput;
+      }
+      try {
+        localStorage.setItem("tdm_neutral_profile", JSON.stringify(state.profile));
+      } catch (_) {}
+      hideProfileModal();
+      renderAll();
+      showToast("Profil mis à jour");
+    }
+
+    function openProfileModal() {
+      document.getElementById("edit-profile-name").value = state.profile.name;
+      document.getElementById("edit-profile-avatar").value = state.profile.avatar;
+      document.getElementById("profile-modal").classList.add("open");
+    }
+
+    function hideProfileModal() {
+      document.getElementById("profile-modal").classList.remove("open");
+    }
+
+    function closeProfileModal(e) {
+      if (e.target.id === "profile-modal") hideProfileModal();
+    }
+
+    function switchTab(tabName) {
+      const tabs = ["board", "rooms", "fellowship", "allies", "villains", "items", "tokens"];
+      tabs.forEach((t) => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.style.display = t === tabName ? "" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    }
+
+    function createOrJoinRoom(isCreate) {
+      const pseudo = document.getElementById("room-player-name").value.trim() || state.profile.name || "Voyageur";
+      const avatar = document.getElementById("room-player-role").value || state.profile.avatar;
+      let code = document.getElementById("room-code-input").value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+
+      if (!code) {
+        code = isCreate ? "QUETE-" + Math.floor(10 + Math.random() * 89) : "SOLO-01";
+      }
+
+      state.profile = { name: pseudo.slice(0, 24), avatar };
+      try {
+        localStorage.setItem("tdm_neutral_profile", JSON.stringify(state.profile));
+      } catch (_) {}
+
+      state.roomCode = code;
+      state.players = [
+        { id: "p1", name: state.profile.name, avatar: state.profile.avatar, stage: 1, color: PAWN_COLORS[0] }
+      ];
+      state.turnIndex = 0;
+      state.finished = false;
+      state.lastDice = null;
+      state.logs = [
+        isCreate
+          ? `Salon ${code} créé par ${state.profile.name}.`
+          : `${state.profile.name} a rejoint le salon ${code}.`
+      ];
+
+      renderAll();
+      showToast(isCreate ? `Salon ${code} créé` : `Salon ${code} activé`);
+    }
+
+    function addLocalCompanion() {
+      if (state.players.length >= 4) {
+        showToast("Maximum de 4 joueurs atteint dans le salon");
+        return;
+      }
+      const idx = state.players.length;
+      const defaultNames = ["Voyageur 2", "Voyageur 3", "Voyageur 4"];
+      const defaultAvatars = ["🧝‍♀️", "🪓", "🍃"];
+      state.players.push({
+        id: "p" + (idx + 1),
+        name: defaultNames[idx - 1] || `Joueur ${idx + 1}`,
+        avatar: defaultAvatars[idx - 1] || "🧙‍♂️",
+        stage: 1,
+        color: PAWN_COLORS[idx % PAWN_COLORS.length]
+      });
+      state.logs.push(`${state.players[idx].name} a rejoint le salon ${state.roomCode}.`);
+      renderAll();
+      showToast("Joueur ajouté au salon");
+    }
+
+    function removeCompanion(id) {
+      if (id === "p1" || state.players.length <= 1) return;
+      state.players = state.players.filter((p) => p.id !== id);
+      if (state.turnIndex >= state.players.length) state.turnIndex = 0;
+      renderAll();
+    }
+
+    function copyRoomCode() {
+      const code = state.roomCode;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast(`Code ${code} copié`)).catch(() => showToast(`Code : ${code}`));
+      } else {
+        showToast(`Code : ${code}`);
+      }
+    }
+
+    function startNewGame() {
+      state.players.forEach((p) => {
+        p.stage = 1;
+      });
+      state.turnIndex = 0;
+      state.lastDice = null;
+      state.finished = false;
+      state.logs = [`Nouvelle partie lancée dans le salon ${state.roomCode} !`];
+      renderAll();
+      showToast("Nouvelle partie démarrée");
+    }
+
+    function rollAndMove() {
+      if (state.finished) {
+        showToast("La quête est terminée : cliquez sur Nouvelle partie");
+        return;
+      }
+      const currentPlayer = state.players[state.turnIndex];
+      if (!currentPlayer) return;
+
+      const dice = Math.floor(Math.random() * 6) + 1;
+      state.lastDice = dice;
+
+      let nextStage = Math.min(STAGES.length, currentPlayer.stage + dice);
+      const landedStage = STAGES[nextStage - 1];
+      let extraMsg = "";
+
+      if (landedStage && landedStage.bonus > 0 && nextStage < STAGES.length) {
+        nextStage = Math.min(STAGES.length, nextStage + landedStage.bonus);
+        extraMsg = ` (+${landedStage.bonus} grâce à ${landedStage.name})`;
+      }
+
+      currentPlayer.stage = nextStage;
+      const finalStage = STAGES[nextStage - 1];
+      state.logs.unshift(
+        `${currentPlayer.avatar} ${currentPlayer.name} lance ${dice} et atteint l'étape ${finalStage.id} : ${finalStage.name}${extraMsg}.`
+      );
+
+      if (nextStage >= STAGES.length) {
+        state.finished = true;
+        state.logs.unshift(`🏆 ${currentPlayer.name} a atteint la Montagne du Destin !`);
+      } else {
+        state.turnIndex = (state.turnIndex + 1) % state.players.length;
+      }
+
+      renderAll();
+    }
+
+    function openCardModal(card) {
+      document.getElementById("c2d-category").textContent = card.category;
+      document.getElementById("c2d-art").textContent = card.art;
+      document.getElementById("c2d-title").textContent = card.title;
+      document.getElementById("c2d-subtitle").textContent = card.subtitle;
+      document.getElementById("c2d-desc").textContent = card.desc;
+
+      const statsEl = document.getElementById("c2d-stats");
+      statsEl.innerHTML = "";
+      Object.entries(card.stats || {}).forEach(([k, v]) => {
+        const box = document.createElement("div");
+        box.className = "stat-box";
+        box.innerHTML = `<span>${escapeHtml(k)}</span><strong>${escapeHtml(String(v))}</strong>`;
+        statsEl.appendChild(box);
+      });
+
+      document.getElementById("card-modal").classList.add("open");
+    }
+
+    function hideCardModal() {
+      document.getElementById("card-modal").classList.remove("open");
+    }
+
+    function closeCardModal(e) {
+      if (e.target.id === "card-modal") hideCardModal();
+    }
+
+    function renderCollections() {
+      const mapping = [
+        { key: "fellowship", elId: "grid-fellowship" },
+        { key: "allies", elId: "grid-allies" },
+        { key: "villains", elId: "grid-villains" },
+        { key: "items", elId: "grid-items" },
+        { key: "tokens", elId: "grid-tokens" }
+      ];
+
+      mapping.forEach(({ key, elId }) => {
+        const container = document.getElementById(elId);
+        container.innerHTML = "";
+        (CARDS_DATA[key] || []).forEach((card) => {
+          const btn = document.createElement("button");
+          btn.className = "mini-card";
+          btn.onclick = () => openCardModal(card);
+          btn.innerHTML = `
+            <div class="mini-card-art">${card.art}</div>
+            <div>
+              <h3 class="mini-card-title">${escapeHtml(card.title)}</h3>
+              <div class="mini-card-sub">${escapeHtml(card.subtitle)}</div>
+            </div>
+          `;
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    function renderBoard() {
+      const mapEl = document.getElementById("board-map");
+      mapEl.innerHTML = "";
+
+      const currentPlayer = state.players[state.turnIndex] || state.players[0];
+      const maxStage = Math.max(...state.players.map((p) => p.stage));
+      document.getElementById("board-progress-label").textContent = `Étape max : ${maxStage} / ${STAGES.length}`;
+
+      STAGES.forEach((st) => {
+        const tile = document.createElement("div");
+        const herePlayers = state.players.filter((p) => p.stage === st.id);
+        const isActiveStage = currentPlayer && currentPlayer.stage === st.id;
+
+        tile.className = "stage-tile" + (isActiveStage ? " current" : st.id < maxStage ? " visited" : "");
+        const pawnsHtml = herePlayers
+          .map((p) => `<span class="pawn-chip" style="background:${p.color};">${p.avatar} ${escapeHtml(p.name)}</span>`)
+          .join("");
+
+        tile.innerHTML = `
+          <div class="stage-num">ÉTAPE ${st.id} • ${escapeHtml(st.region)}</div>
+          <div class="stage-name">${escapeHtml(st.name)}</div>
+          <div class="stage-meta">${escapeHtml(st.note)}</div>
+          <div class="pawns-row">${pawnsHtml}</div>
+        `;
+        mapEl.appendChild(tile);
+      });
+
+      document.getElementById("dice-face").textContent = state.lastDice ? String(state.lastDice) : "🎲";
+      document.getElementById("active-player-label").textContent = `${currentPlayer.avatar} ${currentPlayer.name}`;
+      document.getElementById("active-player-status").textContent = `Position : Étape ${currentPlayer.stage} (${STAGES[currentPlayer.stage - 1].name})`;
+      document.getElementById("btn-roll-dice").disabled = state.finished;
+      document.getElementById("victory-banner").style.display = state.finished ? "" : "none";
+
+      const boardPlayersList = document.getElementById("board-players-list");
+      boardPlayersList.innerHTML = "";
+      state.players.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "player-row";
+        const isTurn = idx === state.turnIndex && !state.finished;
+        row.innerHTML = `
+          <span><strong>${p.avatar} ${escapeHtml(p.name)}</strong> ${isTurn ? '<span style="color:var(--gold-soft); font-size:11px;">• Tour actif</span>' : ""}</span>
+          <span class="muted">Étape ${p.stage}/${STAGES.length}</span>
+        `;
+        boardPlayersList.appendChild(row);
+      });
+
+      const logEl = document.getElementById("game-log");
+      logEl.innerHTML = "";
+      state.logs.forEach((entry) => {
+        const div = document.createElement("div");
+        div.className = "log-entry";
+        div.textContent = entry;
+        logEl.appendChild(div);
+      });
+    }
+
+    function renderRooms() {
+      document.getElementById("current-room-code").textContent = state.roomCode;
+      document.getElementById("room-count-badge").textContent = `${state.players.length} / 4`;
+      document.getElementById("header-room-info").textContent = `Salon : ${state.roomCode} • ${state.players.length} ${state.players.length > 1 ? "Joueurs" : "Joueur"}`;
+
+      const listEl = document.getElementById("room-players-list");
+      listEl.innerHTML = "";
+      state.players.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "player-row";
+        const canRemove = p.id !== "p1" && state.players.length > 1;
+        row.innerHTML = `
+          <span>${p.avatar} <strong>${escapeHtml(p.name)}</strong> <span class="muted">(Étape ${p.stage})</span></span>
+          ${canRemove ? `<button class="btn btn-dark" style="padding:4px 8px; font-size:11px;" onclick="removeCompanion('${p.id}')">Retirer</button>` : '<span class="muted">Hôte</span>'}
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderHeader() {
+      document.getElementById("profile-avatar").textContent = state.profile.avatar;
+      document.getElementById("profile-name").textContent = state.profile.name;
+      document.getElementById("header-room-info").textContent = `Salon : ${state.roomCode} • ${state.players.length} ${state.players.length > 1 ? "Joueurs" : "Joueur"}`;
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderBoard();
+      renderRooms();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    loadSavedProfile();
+    renderCollections();
+    renderAll();
+  </script>
+</body>
+</html>
